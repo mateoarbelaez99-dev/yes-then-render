@@ -1,0 +1,11 @@
+{
+  "brand": "example",
+  "name": "Your Name",
+  "role": "What you do",
+  "fix": { "misheard": "correct" },
+  "key_words": ["important", "words"],
+  "cards": [
+    { "at": 5.0, "for": 3.0, "title": "One short point", "sub": "the detail under it" }
+  ],
+  "end": { "for": 2.6, "title": "One clear next step.", "url": "yoursite.com" }
+}

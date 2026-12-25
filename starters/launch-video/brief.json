@@ -1,0 +1,18 @@
+{
+  "brand": "example",
+  "size": "1080x1920",
+  "name": "Yes, then render",
+  "kicker": "video, directed by you",
+  "headline": ["Say it.", "Approve it.", "Then render."],
+  "mark": "Approve it.",
+  "features": [
+    { "title": "Say what you want", "line": "Plain words. No timeline, no editor.",
+      "points": ["launch video", "short", "talking head"] },
+    { "title": "Approve the stills", "line": "Nothing renders before you say yes.",
+      "points": ["the plan", "4 stills", "then the render"] },
+    { "title": "Keep your brand", "line": "One small file, every video.",
+      "points": ["your colours", "your fonts", "your rules"] }
+  ],
+  "cta": "Make the next one.",
+  "url": "yes-then-render on GitHub"
+}

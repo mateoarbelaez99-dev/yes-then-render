@@ -1,0 +1,15 @@
+{
+  "name": "Example",
+  "ground": "#101114", "surface": "#191B20", "line": "#2D3038",
+  "text": "#F4F5F2", "muted": "#9CA0A8",
+  "accent": "#7CF29C", "on_accent": "#101114",
+  "display": "Bricolage Grotesque", "display_weight": 800, "tracking": "-0.035em",
+  "body": "Bricolage Grotesque", "mono": "Geist Mono",
+  "emphasis": "marker",
+  "fonts": [
+    ["Bricolage Grotesque", 800, "bricolage-grotesque-latin-800-normal.woff2"],
+    ["Bricolage Grotesque", 500, "bricolage-grotesque-latin-500-normal.woff2"],
+    ["Geist Mono", 400, "geist-mono-latin-400-normal.woff2"],
+    ["Geist Mono", 500, "geist-mono-latin-500-normal.woff2"]
+  ]
+}

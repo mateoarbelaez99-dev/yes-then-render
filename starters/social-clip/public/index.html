@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1080" />
+<title>Social clip</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+:root { --ground: #101114; --text: #F4F5F2; --muted: #9CA0A8; --accent: #7CF29C; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ground); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--text);
+  background: radial-gradient(120% 90% at 30% 40%, #151515 0%, #101114 62%, #0B0B0B 100%);
+  font-family: "Bricolage Grotesque", sans-serif; -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; }
+.disp { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: -0.035em; word-spacing: .06em; line-height: 1.0; margin: 0; }
+.ln { display: block; }
+.w { display: inline-block; }
+.mono { font-family: "Geist Mono", ui-monospace, monospace; }
+
+/* brand mark: one short marker bar */
+.bar { display: flex; flex-direction: column; }
+.bar i { display: block; width: 100%; transform-origin: left center; }
+.bar i { flex: 1; background: var(--accent); border-radius: 2px; }
+
+/* chrome */
+#lab { position: absolute; left: 60px; top: 60px; font-size: 26px; font-weight: 500; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+#fl0 { position: absolute; right: 60px; top: 70px; width: 48px; height: 12px; }
+#hdl { position: absolute; left: 60px; bottom: 56px; font-size: 28px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+
+/* highlighter marker: --p is the stroke progress in % of the phrase box. The stroke is tilted in the path itself;
+   dark text shows only inside the swept band, white text everywhere else (evenodd hole), so ascenders/descenders stay white */
+.mk { position: relative; display: inline-block; padding: 0 .1em; margin: 0 -.1em; --p: -8; line-height: 1; }
+.mk .bg { position: absolute; inset: 0;
+  clip-path: polygon(0 -30%, calc(var(--p) * 1%) -30%, calc(var(--p) * 1% - 5%) 130%, 0 130%); }
+.mk .bg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mk .t { position: relative; display: block;
+  clip-path: polygon(evenodd, -50% -50%, 150% -50%, 150% 150%, -50% 150%, -50% -50%,
+    -40% 10%, calc(var(--p) * 1%) calc(10% - var(--p) * 0.07%), calc(var(--p) * 1% - 5%) calc(99.5% - (var(--p) - 5) * 0.04%), -40% 99.5%, -40% 10%); }
+.mk .d { position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 0 .1em; color: var(--ground); display: block;
+  clip-path: polygon(-40% 10%, calc(var(--p) * 1%) calc(10% - var(--p) * 0.07%), calc(var(--p) * 1% - 5%) calc(99.5% - (var(--p) - 5) * 0.04%), -40% 99.5%); }
+#mk2 { margin-left: 0; }
+
+/* beat 1 */
+#b1 { position: absolute; left: 60px; top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; }
+#b1 h1 { font-size: 132px; word-spacing: .1em; }
+
+/* beat 2 + 3 */
+#b2 { position: absolute; left: 60px; top: 0; width: 960px; height: 1080px; }
+#b2-a { position: absolute; left: 0; top: 300px; font-size: 88px; line-height: 1.05; }
+#b2-q { position: absolute; left: 0; top: 515px; font-size: 132px; }
+#b2-q .ln { white-space: nowrap; }
+.chip { position: absolute; left: 0; display: flex; align-items: center; gap: 24px; height: 108px; padding: 0 34px 0 24px;
+  background: #191B20; border: 2px solid #2D3038; border-radius: 20px; }
+.chip .ck { width: 56px; height: 56px; flex: none; }
+.chip .tx { font-family: "Geist Mono", monospace; font-weight: 500; font-size: 44px; letter-spacing: -0.01em; white-space: nowrap; color: var(--text); }
+#c0 { top: 420px; } #c1 { top: 552px; } #c2 { top: 684px; }
+
+/* signature */
+#sg { position: absolute; left: 60px; top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; }
+#fl1 { width: 96px; height: 16px; margin-bottom: 52px; }
+#sg h2 { font-size: 150px; letter-spacing: -0.04em; line-height: .96; }
+#tag { font-weight: 500; font-size: 60px; letter-spacing: -0.02em; margin-top: 40px; }
+#meta { font-size: 32px; font-weight: 400; color: var(--muted); margin-top: 34px; letter-spacing: .01em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="clip" data-start="0" data-duration="10" data-fps="30" data-width="1080" data-height="1080">
+
+<section class="scene clip" id="sChrome" data-start="0" data-duration="8.2" data-track-index="0">
+  <div id="lab" class="mono">your topic · one line</div>
+  <div id="fl0" class="bar"><i></i></div>
+  <div id="hdl" class="mono">@yourhandle</div>
+</section>
+
+<section class="scene clip" id="s1" data-start="0" data-duration="2.4" data-track-index="1">
+  <div id="b1"><h1 class="disp" id="h1">
+    <span class="ln"><span class="w">Everyone</span></span>
+    <span class="ln"><span class="w">has</span> <span class="w">an</span></span>
+    <span class="ln"><span class="w">opinion.</span></span>
+  </h1></div>
+</section>
+
+<section class="scene clip" id="s2" data-start="2.2" data-duration="6.0" data-track-index="2">
+  <div id="b2">
+    <h2 class="disp" id="b2-a"><span class="ln">Nobody shows</span><span class="ln">you the work.</span></h2>
+    <h2 class="disp" id="b2-q">
+      <span class="ln" id="q1">So here is</span>
+      <span class="ln" id="q2"><span class="mk" id="mk1">
+        <span class="bg"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M6 9 C150 5 330 8 520 5 C700 3 860 5 994 2 C999 30 1000 70 996 96 C820 98 640 96 470 98 C300 101 150 99 4 101 C0 75 1 40 6 9 Z" fill="#7CF29C"/><path d="M8 84 C300 87 600 84 995 80 L996 95 C700 97 300 99 6 99 Z" fill="#4FD678" opacity=".5"/><path d="M18 13 C300 9 650 10 960 6 L962 13 C650 16 300 16 20 19 Z" fill="#B4F9C6" opacity=".45"/></svg></span>
+        <span class="t">the work.</span><span class="d" aria-hidden="true">the work.</span>
+      </span></span>
+    </h2>
+    <div class="chip" id="c0"><svg class="ck" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#7CF29C"/><path class="tick" pathLength="1" d="M16 29 L24 37 L40 20" fill="none" stroke="#101114" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx">first thing you did</span></div>
+    <div class="chip" id="c1"><svg class="ck" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#7CF29C"/><path class="tick" pathLength="1" d="M16 29 L24 37 L40 20" fill="none" stroke="#101114" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx">second thing you did</span></div>
+    <div class="chip" id="c2"><svg class="ck" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#7CF29C"/><path class="tick" pathLength="1" d="M16 29 L24 37 L40 20" fill="none" stroke="#101114" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx">the result</span></div>
+  </div>
+</section>
+
+<section class="scene clip" id="s4" data-start="8.0" data-duration="2.0" data-track-index="3">
+  <div id="sg"><div id="sgin">
+    <div id="fl1" class="bar"><i></i></div>
+    <h2 class="disp" id="nm"><span class="ln">Your</span><span class="ln">Name</span></h2>
+    <div id="tag"><span class="pre">What you do, </span><span class="mk" id="mk2">
+      <span class="bg"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M6 9 C150 5 330 8 520 5 C700 3 860 5 994 2 C999 30 1000 70 996 96 C820 98 640 96 470 98 C300 101 150 99 4 101 C0 75 1 40 6 9 Z" fill="#7CF29C"/><path d="M8 84 C300 87 600 84 995 80 L996 95 C700 97 300 99 6 99 Z" fill="#4FD678" opacity=".5"/><path d="M18 13 C300 9 650 10 960 6 L962 13 C650 16 300 16 20 19 Z" fill="#B4F9C6" opacity=".45"/></svg></span>
+      <span class="t">in four words</span><span class="d" aria-hidden="true">in four words</span>
+    </span></div>
+    <div id="meta" class="mono">Your city · @yourhandle</div>
+  </div></div>
+</section>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+document.querySelectorAll(".tick").forEach(p => { p.style.strokeDasharray = 1; });
+
+// ---- chrome: present on frame 0, bar settles
+tl.fromTo("#fl0 i", { scaleX: 0.55 }, { scaleX: 1, duration: 1.1, ease: "expo.out", stagger: 0.07 }, 0);
+tl.fromTo("#lab", { x: -18 }, { x: 0, duration: 1.1, ease: "expo.out" }, 0);
+tl.to("#lab, #hdl, #fl0", { y: -40, opacity: 0, duration: 0.2, ease: "power3.in", stagger: 0.025 }, 7.78);
+
+// ---- 1: The hook: readable on frame 0, words land fast
+tl.fromTo("#h1 .w", { y: 46, scale: 1.04, transformOrigin: "0% 100%" },
+  { y: 0, scale: 1, duration: 1.1, ease: "expo.out", stagger: 0.067 }, 0);
+tl.fromTo("#b1", { scale: 1 }, { scale: 1.04, duration: 2.4, ease: "sine.out", transformOrigin: "0% 50%" }, 0);
+tl.to("#h1 .ln", { y: -110, opacity: 0, duration: 0.2, ease: "power3.in", stagger: 0.025 }, 1.98);
+
+// ---- 2: the question, then the marker stroke (hero)
+tl.fromTo("#b2-a .ln", { y: 110, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", stagger: 0.1 }, 2.24);
+tl.fromTo("#b2-q .ln", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", stagger: 0.1 }, 2.85);
+// highlighter: a hand stroke, eases in and out, slanted leading edge, text flips to dark as it passes
+tl.fromTo("#mk1", { "--p": -8 }, { "--p": 108, duration: 0.5, ease: "power2.inOut" }, 3.3);
+tl.fromTo("#q2", { scale: 1 }, { scale: 1.025, duration: 0.18, ease: "power2.out", transformOrigin: "0% 50%", yoyo: true, repeat: 1 }, 3.74);
+tl.fromTo("#b2", { scale: 1 }, { scale: 1.03, duration: 3.1, ease: "sine.inOut", transformOrigin: "0% 60%" }, 2.4);
+// cut on motion: the setup lifts out, the answer rides up to become the header of the log
+tl.to("#b2-a .ln", { y: -150, opacity: 0, duration: 0.18, ease: "power3.in", stagger: 0.03 }, 5.2);
+tl.fromTo("#b2-q", { y: 0, scale: 1, transformOrigin: "0% 0%" }, { y: -315, scale: 0.5, duration: 0.9, ease: "expo.out" }, 5.4);
+
+// ---- 3: the live log, three chips snap in, each ticked
+[0, 1, 2].forEach(i => {
+  const at = 5.72 + i * 0.42;
+  tl.fromTo(`#c${i}`, { y: 46, scale: 0.94, opacity: 0, transformOrigin: "0% 50%" },
+    { y: 0, scale: 1, opacity: 1, duration: 0.9, ease: "back.out(1.5)" }, at);
+  tl.fromTo(`#c${i} .ck`, { scale: 0, rotation: -40, transformOrigin: "50% 50%" },
+    { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.6)" }, at + 0.07);
+  tl.fromTo(`#c${i} .tick`, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, at + 0.14);
+  tl.fromTo(`#c${i} .tx`, { x: -22, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, at + 0.07);
+});
+tl.to("#b2-q, #c0, #c1, #c2", { y: "-=110", opacity: 0, duration: 0.2, ease: "power3.in", stagger: 0.025 }, 7.76);
+
+// ---- 4: signature, everything in by ~8.75 s, held to 10 s
+const S = 8.06;
+tl.fromTo("#fl1 i", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out", stagger: 0.1 }, S);
+tl.fromTo("#nm .ln", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.08 }, S + 0.06);
+tl.fromTo("#tag", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, S + 0.2);
+tl.fromTo("#meta", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, S + 0.3);
+tl.fromTo("#mk2", { "--p": -8 }, { "--p": 108, duration: 0.42, ease: "power2.inOut" }, S + 0.38);
+tl.fromTo("#sgin", { scale: 1 }, { scale: 1.025, duration: 2.0, ease: "sine.out", transformOrigin: "0% 50%" }, S);
+
+window.__timelines["clip"] = tl;
+</script>
+</body>
+</html>
